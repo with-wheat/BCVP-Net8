@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using BCVP.Net8.Model;
 
-namespace BCVP_Net8.Extensions
+namespace BCVP.Net8.Extension.ServiceExtensions
 {
     public class CustomProfile : Profile
     {

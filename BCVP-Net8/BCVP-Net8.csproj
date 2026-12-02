@@ -8,11 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.2" />
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\BCVP,Net.Service\BCVP.Net.Service.csproj" />
+    <ProjectReference Include="..\BCVP.Net8.Extension\BCVP.Net8.Extension.csproj" />
   </ItemGroup>
 
 </Project>

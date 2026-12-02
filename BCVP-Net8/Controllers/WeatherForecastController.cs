@@ -8,7 +8,8 @@ namespace BCVP_Net8.Controllers
     [Route("[controller]")]
     public class WeatherForecastController : ControllerBase
     {
-        readonly IBaseService<Role, RoleVo> _baseService;
+        private readonly IBaseService<Role, RoleVo> _baseService;
+
         public WeatherForecastController(IBaseService<Role, RoleVo> baseService)
         {
             _baseService = baseService;

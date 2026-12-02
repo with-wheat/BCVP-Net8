@@ -2,6 +2,7 @@
   <Project Path="BCVP,Net.Service/BCVP.Net.Service.csproj" />
   <Project Path="BCVP-Net8/BCVP-Net8.csproj" />
   <Project Path="BCVP.Net8.Common/BCVP.Net8.Common.csproj" />
+  <Project Path="BCVP.Net8.Extension/BCVP.Net8.Extension.csproj" />
   <Project Path="BCVP.Net8.IService/BCVP.Net8.IService.csproj" />
   <Project Path="BCVP.Net8.Model/BCVP.Net8.Model.csproj" />
   <Project Path="BCVP.Net8.Repository/BCVP.Net8.Repository.csproj" />

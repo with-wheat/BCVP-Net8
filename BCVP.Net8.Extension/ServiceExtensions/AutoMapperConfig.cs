@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 
-namespace BCVP_Net8.Extensions
+namespace BCVP.Net8.Extension.ServiceExtensions
 {
     public class AutoMapperConfig
     {

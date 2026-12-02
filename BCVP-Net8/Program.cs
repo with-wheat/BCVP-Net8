@@ -1,7 +1,8 @@
-using BCVP.Net8.IService;
-using BCVP.Net8.Repository.Base;
-using BCVP_Net.Service;
-using BCVP_Net8.Extensions;
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
+using BCVP.Net8.Extension.ServiceExtensions;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace BCVP_Net8
 {
@@ -10,8 +11,14 @@ namespace BCVP_Net8
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
+                .ConfigureContainer<ContainerBuilder>(builder =>
+                {
+                    builder.RegisterModule<AutofacModuleRegister>();
+                });
 
-            // Add services to the container.
+            // 实现自定义的 Controller 激活器，以便在控制器中使用依赖注入
+            builder.Services.Replace(ServiceDescriptor.Transient<IControllerActivator, ServiceBasedControllerActivator>());
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -22,8 +29,8 @@ namespace BCVP_Net8
             AutoMapperConfig.RegisterMappings();
 
             // 依赖注入
-            builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
-            builder.Services.AddScoped(typeof(IBaseService<,>), typeof(BaseService<,>));
+            //builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+            //builder.Services.AddScoped(typeof(IBaseService<,>), typeof(BaseService<,>));
 
             var app = builder.Build();
 

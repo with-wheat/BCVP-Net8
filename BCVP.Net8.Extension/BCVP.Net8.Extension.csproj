@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="9.3.2" />
+    <!-- AOP：Autofac 与 Castle DynamicProxy 的集成（EnableInterfaceInterceptors / InterceptedBy） -->
+    <PackageReference Include="Autofac.Extras.DynamicProxy" Version="8.1.0" />
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+    <!-- AOP：IInterceptor 与 Castle 动态代理 -->
+    <PackageReference Include="Castle.Core" Version="5.2.1" />
+    <!-- AOP：ILogger<ServiceAOP> 依赖的日志抽象 -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BCVP,Net.Service\BCVP.Net.Service.csproj" />
+    <ProjectReference Include="..\BCVP.Net8.IService\BCVP.Net8.IService.csproj" />
+    <ProjectReference Include="..\BCVP.Net8.Repository\BCVP.Net8.Repository.csproj" />
+  </ItemGroup>
+
+</Project>
